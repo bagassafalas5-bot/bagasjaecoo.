@@ -1,1 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAECOO BLACK EMPIRE | Premium Automotive</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+:root{
+--gold:#d6b46a;
+--black:#080808;
+--gray:#151515;
+}
+
+body{
+background:var(--black);
+color:white;
+font-family:Montserrat,sans-serif;
+overflow-x:hidden;
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+z-index:1000;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 7%;
+background:rgba(0,0,0,.85);
+backdrop-filter:blur(15px);
+border-bottom:1px solid #333;
+}
+
+.logo{
+font-family:Cinzel,serif;
+font-size:22px;
+letter-spacing:4px;
+color:var(--gold);
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+font-size:11px;
+letter-spacing:2px;
+}
+
+nav a:hover{color:var(--gold)}
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+padding:10%;
+background:
+linear-gradient(90deg,#000 5%,rgba(0,0,0,.6),transparent),
+url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=90') center/cover;
+}
+
+.hero-content{max-width:650px;animation:fade 1.5s}
+
+.hero small{
+color:var(--gold);
+letter-spacing:6px;
+}
+
+.hero h1{
+font-family:Cinzel,serif;
+font-size:clamp(45px,8vw,95px);
+line-height:1.1;
+margin:25px 0;
+}
+
+.hero p{
+color:#bbb;
+line-height:2;
+max-width:480px;
+}
+
+.btn{
+display:inline-block;
+padding:16px 30px;
+background:var(--gold);
+color:black;
+text-decoration:none;
+font-weight:bold;
+font-size:12px;
+letter-spacing:2px;
+margin-top:30px;
+transition:.3s;
+border:1px solid var(--gold);
+}
+
+.btn:hover{
+background:transparent;
+color:var(--gold);
+}
+
+section{padding:110px 8%}
+
+.title{
+text-align:center;
+margin-bottom:65px;
+}
+
+.title small{
+color:var(--gold);
+letter-spacing:5px;
+}
+
+.title h2{
+font-family:Cinzel,serif;
+font-size:42px;
+margin-top:15px;
+}
+
+.cars{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:#121212;
+border:1px solid #292929;
+transition:.4s;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-12px);
+border-color:var(--gold);
+box-shadow:0 15px 50px #000;
+}
+
+.card img{
+width:100%;
+height:230px;
+object-fit:cover;
+}
+
+.card-info{padding:28px}
+
+.card h3{
+font-family:Cinzel,serif;
+font-size:27px;
+color:var(--gold);
+}
+
+.card p{
+color:#aaa;
+font-size:12px;
+line-height:2;
+margin:15px 0;
+}
+
+.price{
+font-size:12px;
+color:var(--gold);
+letter-spacing:2px;
+}
+
+.knowledge{
+background:#111;
+}
+
+.knowledge-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.knowledge-box{
+padding:30px;
+border:1px solid #333;
+background:#080808;
+}
+
+.knowledge-box h3{
+color:var(--gold);
+font-family:Cinzel,serif;
+margin-bottom:15px;
+}
+
+.knowledge-box p{
+font-size:12px;
+color:#aaa;
+line-height:2;
+}
+
+.simulator{
+max-width:650px;
+margin:auto;
+background:#121212;
+padding:40px;
+border:1px solid #444;
+}
+
+label{
+display:block;
+margin:20px 0 10px;
+color:var(--gold);
+font-size:12px;
+}
+
+input,select{
+width:100%;
+padding:15px;
+background:#080808;
+border:1px solid #444;
+color:white;
+outline:none;
+}
+
+.result{
+margin-top:30px;
+padding:25px;
+background:#080808;
+border-left:3px solid var(--gold);
+}
+
+.result h3{color:var(--gold);margin-bottom:15px}
+
+.sales{
+background:linear-gradient(120deg,#111,#000);
+text-align:center;
+}
+
+.sales h2{
+font-family:Cinzel,serif;
+font-size:38px;
+color:var(--gold);
+}
+
+.sales p{
+color:#aaa;
+margin-top:20px;
+line-height:2;
+}
+
+footer{
+padding:40px;
+text-align:center;
+border-top:1px solid #333;
+color:#777;
+font-size:11px;
+letter-spacing:2px;
+}
+
+.wa{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25d366;
+color:white;
+padding:17px 22px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+z-index:999;
+box-shadow:0 5px 30px #000;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(30px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:700px){
+header{padding:18px 5%}
+.logo{font-size:16px}
+nav a{font-size:9px;margin-left:9px}
+.hero{padding:8%;background-position:60%}
+section{padding:80px 6%}
+.title h2{font-size:30px}
+.simulator{padding:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">JAECOO</div>
+<nav>
+<a href="#home">HOME</a>
+<a href="#cars">CARS</a>
+<a href="#knowledge">INFO</a>
+<a href="#contact">CONTACT</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div class="hero-content">
+<small>WELCOME TO THE NEW ERA</small>
+<h1>THE ART OF<br>LUXURY.</h1>
+<p>
+Experience extraordinary journeys with JAECOO.
+Discover premium SUV design, modern technology,
+comfort and innovation.
+</p>
+<a href="#cars" class="btn">EXPLORE VEHICLES →</a>
+</div>
+</div>
+
+<section id="cars">
+<div class="title">
+<small>DISCOVER OUR COLLECTION</small>
+<h2>THE JAECOO COLLECTION</h2>
+</div>
+
+<div class="cars">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=85">
+<div class="card-info">
+<h3>JAECOO J5</h3>
+<p>Compact SUV dengan desain modern, kenyamanan premium dan teknologi berkendara masa kini.</p>
+<div class="price">PREMIUM SUV</div>
+<a class="btn" href="https://wa.me/6285238055230?text=Halo%20saya%20tertarik%20dengan%20JAECOO%20J5">CONSULT NOW →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85">
+<div class="card-info">
+<h3>JAECOO J7</h3>
+<p>Perpaduan karakter SUV tangguh, teknologi modern dan kenyamanan berkendara.</p>
+<div class="price">LUXURY SUV</div>
+<a class="btn" href="https://wa.me/6285238055230?text=Halo%20saya%20tertarik%20dengan%20JAECOO%20J7">CONSULT NOW →</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=85">
+<div class="card-info">
+<h3>JAECOO J8</h3>
+<p>Premium SUV dengan kabin luas, kenyamanan maksimal dan tampilan berkelas.</p>
+<div class="price">FLAGSHIP SUV</div>
+<a class="btn" href="https://wa.me/6285238055230?text=Halo%20saya%20tertarik%20dengan%20JAECOO%20J8">CONSULT NOW →</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="knowledge" id="knowledge">
+<div class="title">
+<small>KNOW YOUR VEHICLE</small>
+<h2>PRODUCT KNOWLEDGE</h2>
+</div>
+
+<div class="knowledge-grid">
+
+<div class="knowledge-box">
+<h3>JAECOO J5</h3>
+<p>Segmen compact SUV. Mengutamakan desain stylish, kenyamanan kabin dan teknologi praktis untuk penggunaan harian.</p>
+</div>
+
+<div class="knowledge-box">
+<h3>JAECOO J7</h3>
+<p>Segmen SUV menengah. Menawarkan karakter tangguh, desain premium dan pilihan teknologi powertrain sesuai varian.</p>
+</div>
+
+<div class="knowledge-box">
+<h3>JAECOO J8</h3>
+<p>Flagship SUV dengan dimensi lebih besar, kabin luas, fitur kenyamanan dan teknologi modern.</p>
+</div>
+
+</div>
+</section>
+
+<section id="simulator">
+<div class="title">
+<small>YOUR DREAM CAR</small>
+<h2>CREDIT SIMULATOR</h2>
+</div>
+
+<div class="simulator">
+
+<label>Pilih Kendaraan</label>
+<select id="car">
+<option value="249900000">JAECOO J5 (contoh harga)</option>
+<option value="500000000">JAECOO J7 (contoh harga)</option>
+<option value="700000000">JAECOO J8 (contoh harga)</option>
+</select>
+
+<label>Down Payment (DP)</label>
+<input type="number" id="dp" value="61000000">
+
+<label>Tenor</label>
+<select id="tenor">
+<option value="12">12 Bulan</option>
+<option value="24">24 Bulan</option>
+<option value="36" selected>36 Bulan</option>
+<option value="48">48 Bulan</option>
+<option value="60">60 Bulan</option>
+</select>
+
+<button class="btn" onclick="calculate()" style="cursor:pointer;width:100%">CALCULATE PAYMENT</button>
+
+<div class="result">
+<h3>ESTIMATED PAYMENT</h3>
+<p id="output">Masukkan data untuk menghitung simulasi.</p>
+</div>
+
+<p style="font-size:10px;color:#777;margin-top:20px">
+*Simulasi perkiraan sederhana, belum termasuk bunga, asuransi, administrasi dan biaya lainnya. Harga kendaraan dan cicilan wajib dikonfirmasi kepada sales.
+</p>
+
+</div>
+</section>
+
+<section class="sales" id="contact">
+<small style="color:var(--gold);letter-spacing:5px">YOUR PERSONAL SALES CONSULTANT</small>
+
+<h2>LET'S MAKE IT YOURS.</h2>
+
+<p>
+Need information about JAECOO?<br>
+Get personalized consultation, latest offers and test drive information.
+</p>
+
+<a class="btn" href="https://wa.me/6285238055230?text=Halo%20Sales%20JAECOO%2C%20saya%20ingin%20konsultasi">
+CONTACT SALES VIA WHATSAPP
+</a>
+
+<p style="margin-top:35px;color:var(--gold)">
++62 852-3805-5230
+</p>
+</section>
+
+<footer>
+JAECOO BLACK EMPIRE<br><br>
+PREMIUM AUTOMOTIVE EXPERIENCE<br><br>
+© 2026 ALL RIGHTS RESERVED
+</footer>
+
+<a class="wa" href="https://wa.me/6285238055230?text=Halo%20saya%20ingin%20bertanya%20tentang%20JAECOO">
+WHATSAPP ↗
+</a>
+
+<script>
+function calculate(){
+let price=Number(document.getElementById('car').value);
+let dp=Number(document.getElementById('dp').value);
+let tenor=Number(document.getElementById('tenor').value);
+
+if(dp<0 || dp>=price){
+document.getElementById('output').innerHTML="Periksa kembali nominal DP.";
+return;
+}
+
+let principal=price-dp;
+let monthly=principal/tenor;
+
+document.getElementById('output').innerHTML=
+"Estimasi DP: Rp "+dp.toLocaleString('id-ID')+
+"<br>Pokok pembiayaan: Rp "+principal.toLocaleString('id-ID')+
+"<br>Estimasi angsuran pokok: <b>Rp "+Math.round(monthly).toLocaleString('id-ID')+"</b>/bulan";
+}
+</script>
+
+</body>
+  </html>
